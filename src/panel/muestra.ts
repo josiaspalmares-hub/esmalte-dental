@@ -11,20 +11,20 @@ export type Cita = {
   paciente: string
   telefono: string
   tratamiento: string
-  dentista: 'Dr. Salcedo' | 'Dra. Rondón'
+  dentista: 'Dr. Salcedo' | 'Dra. Montiel'
   monto: number
   estado: EstadoCita
   pagada: boolean
 }
 
 const BASE: Omit<Cita, 'id' | 'hora' | 'estado' | 'pagada'>[] = [
-  { paciente: 'María Fernanda G.', telefono: '0414-0000001', tratamiento: 'Limpieza', dentista: 'Dra. Rondón', monto: 35 },
+  { paciente: 'María Fernanda G.', telefono: '0414-0000001', tratamiento: 'Limpieza', dentista: 'Dra. Montiel', monto: 35 },
   { paciente: 'José Luis P.', telefono: '0424-0000002', tratamiento: 'Control de brackets', dentista: 'Dr. Salcedo', monto: 35 },
-  { paciente: 'Carmen R.', telefono: '0412-0000003', tratamiento: 'Tratamiento de conducto', dentista: 'Dra. Rondón', monto: 150 },
+  { paciente: 'Carmen R.', telefono: '0412-0000003', tratamiento: 'Tratamiento de conducto', dentista: 'Dra. Montiel', monto: 150 },
   { paciente: 'Luis Alejandro M.', telefono: '0416-0000004', tratamiento: 'Evaluación con radiografía', dentista: 'Dr. Salcedo', monto: 25 },
-  { paciente: 'Daniela S.', telefono: '0414-0000005', tratamiento: 'Blanqueamiento', dentista: 'Dra. Rondón', monto: 180 },
+  { paciente: 'Daniela S.', telefono: '0414-0000005', tratamiento: 'Blanqueamiento', dentista: 'Dra. Montiel', monto: 180 },
   { paciente: 'Andrés V.', telefono: '0426-0000006', tratamiento: 'Empaste de resina', dentista: 'Dr. Salcedo', monto: 40 },
-  { paciente: 'Sofía (8 años) y su mamá', telefono: '0424-0000007', tratamiento: 'Consulta para niños', dentista: 'Dra. Rondón', monto: 25 },
+  { paciente: 'Sofía (8 años) y su mamá', telefono: '0424-0000007', tratamiento: 'Consulta para niños', dentista: 'Dra. Montiel', monto: 25 },
   { paciente: 'Ricardo T.', telefono: '0412-0000008', tratamiento: 'Muela del juicio', dentista: 'Dr. Salcedo', monto: 120 },
 ]
 
@@ -63,7 +63,7 @@ export function solicitudesDeMuestra(): Solicitud[] {
   const hace = (min: number) => new Date(Date.now() - min * 60000).toISOString()
   return [
     { id: 'm1', creada: hace(18), nombre: 'Gabriela N.', telefono: '0414-0000011', tratamiento: 'Evaluación con radiografía', dentista: 'Cualquiera', dia: 'mañana', hora: '9:00 a. m.', estado: 'nueva', muestra: true },
-    { id: 'm2', creada: hace(95), nombre: 'Pedro A.', telefono: '0424-0000012', tratamiento: 'Limpieza', dentista: 'Dra. Valeria Rondón', dia: 'el sábado', hora: '10:00 a. m.', estado: 'nueva', muestra: true },
+    { id: 'm2', creada: hace(95), nombre: 'Pedro A.', telefono: '0424-0000012', tratamiento: 'Limpieza', dentista: 'Dra. Valeria Montiel', dia: 'el sábado', hora: '10:00 a. m.', estado: 'nueva', muestra: true },
   ]
 }
 

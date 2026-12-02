@@ -57,7 +57,7 @@ export function Agendar({ tratamientoId, alCambiarTratamiento }: { tratamientoId
     const cuando = fmtLargo.format(fechaElegida!)
     const solicitud = agregarSolicitud({ nombre: nombre.trim(), telefono: telefono.trim(), tratamiento: t.nombre, dentista: quien, dia: cuando, hora })
     const texto = `Hola, Clínica Dental El Rosal. Quiero pedir una cita.\n\nTratamiento: ${t.nombre}\nCon: ${quien}\nDía: ${cuando}\nHora: ${hora}\nNombre: ${solicitud.nombre}\nTeléfono: ${solicitud.telefono}`
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener')
+    window.open(`https://wa.me/584223243034?text=${encodeURIComponent('[Demo Clínica El Rosal] ' + texto)}`, '_blank', 'noopener')
     setEnviada(solicitud)
   }
 
@@ -176,7 +176,7 @@ export function Agendar({ tratamientoId, alCambiarTratamiento }: { tratamientoId
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <button type="submit" className="boton boton--principal w-full sm:w-auto sm:justify-self-start">Enviar por WhatsApp</button>
-            <a className="text-pino underline underline-offset-4" href={`https://wa.me/?text=${encodeURIComponent('Hola, Clínica Dental El Rosal. Quiero información para una cita.')}`} target="_blank" rel="noopener">
+            <a className="text-pino underline underline-offset-4" href={`https://wa.me/584223243034?text=${encodeURIComponent('[Demo Clínica El Rosal] Hola, Clínica Dental El Rosal. Quiero información para una cita.')}`} target="_blank" rel="noopener">
               O escríbenos directo, sin llenar nada
             </a>
           </div>

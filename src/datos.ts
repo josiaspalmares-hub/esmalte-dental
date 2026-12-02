@@ -105,14 +105,14 @@ export const MOTIVOS: Motivo[] = [
 export const DENTISTAS = [
   {
     id: 'salcedo',
-    nombre: 'Dr. Andrés Salcedo',
+    nombre: 'Dr. Ernesto Salcedo',
     rol: 'Ortodoncia y odontología general',
     foto: 'dr-salcedo',
     texto: 'Explica todo con un modelo en la mano antes de empezar. Lleva los casos de brackets y alineadores.',
   },
   {
     id: 'rondon',
-    nombre: 'Dra. Valeria Rondón',
+    nombre: 'Dra. Valeria Montiel',
     rol: 'Conductos, estética y niños',
     foto: 'dra-rondon',
     texto: 'Atiende las urgencias por dolor y los blanqueamientos. Es con quien los niños pierden el miedo.',
