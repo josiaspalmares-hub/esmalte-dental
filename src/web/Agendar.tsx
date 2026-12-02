@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { DENTISTAS, TRATAMIENTOS, TURNOS, tratamiento } from '@/datos'
+import { DENTISTAS, HORARIO, TRATAMIENTOS, TURNOS, tratamiento } from '@/datos'
 import { agregarSolicitud, telefonoValido, type Solicitud } from '@/lib/solicitudes'
 import { cn } from '@/lib/utils'
 
@@ -85,6 +85,19 @@ export function Agendar({ tratamientoId, alCambiarTratamiento }: { tratamientoId
         <div>
           <h2 id="agendar-titulo" className="titular text-4xl leading-tight md:text-5xl">Pide tu cita</h2>
           <p className="mt-4 max-w-sm text-salvia">Elige qué necesitas y cuándo te queda bien. Te confirmamos por WhatsApp, normalmente en menos de una hora en horario de consulta.</p>
+          <ol className="mt-8 grid max-w-sm gap-4 border-t border-linea pt-6">
+            {['Eliges qué necesitas, con quién y cuándo.', 'Te escribimos por WhatsApp para confirmar la hora.', 'Vienes, y antes de empezar te explicamos el plan y el precio.'].map((paso, i) => (
+              <li key={paso} className="flex gap-4">
+                <span className="titular w-6 shrink-0 text-xl text-pino/60">{i + 1}</span>
+                <span className="text-salvia">{paso}</span>
+              </li>
+            ))}
+          </ol>
+          <dl className="mt-8 grid max-w-sm gap-3 rounded-[var(--radius-campo)] bg-papel p-5 text-[0.95rem]">
+            <div><dt className="text-salvia">Dónde</dt><dd className="font-semibold">El Rosal, Caracas</dd></div>
+            <div><dt className="text-salvia">Horario</dt><dd className="font-semibold">{HORARIO.slice(0, 2).map((h) => `${h.dias}, ${h.horas}`).join(' · ')}</dd></div>
+            <div><dt className="text-salvia">Pagos</dt><dd className="font-semibold">Pago móvil, Zelle y efectivo</dd></div>
+          </dl>
           <p className="mt-6 max-w-sm text-sm text-salvia">
             Tu nombre y teléfono solo se usan para confirmar la cita. <a className="underline underline-offset-2" href="/privacidad.html">Privacidad</a>
           </p>
@@ -161,7 +174,12 @@ export function Agendar({ tratamientoId, alCambiarTratamiento }: { tratamientoId
             </label>
           </div>
 
-          <button type="submit" className="boton boton--principal w-full sm:w-auto sm:justify-self-start">Enviar por WhatsApp</button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="submit" className="boton boton--principal w-full sm:w-auto sm:justify-self-start">Enviar por WhatsApp</button>
+            <a className="text-pino underline underline-offset-4" href={`https://wa.me/?text=${encodeURIComponent('Hola, Clínica Dental El Rosal. Quiero información para una cita.')}`} target="_blank" rel="noopener">
+              O escríbenos directo, sin llenar nada
+            </a>
+          </div>
         </form>
       </div>
     </section>

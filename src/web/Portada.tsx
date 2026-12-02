@@ -1,7 +1,5 @@
 import { BlurFade } from '@/components/ui/blur-fade'
 
-const mensaje = encodeURIComponent('Hola, Clínica Dental El Rosal. Quiero información para una cita.')
-
 export function Portada() {
   return (
     <section className="contenedor grid items-center gap-10 pt-8 pb-16 md:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24">
@@ -11,20 +9,18 @@ export function Portada() {
         </BlurFade>
         <BlurFade delay={0.12}>
           <h1 className="titular mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
-            Sabes cuánto cuesta antes de sentarte en el sillón.
+            Cuéntanos qué te pasa. Te decimos qué hacer y cuánto cuesta.
           </h1>
         </BlurFade>
         <BlurFade delay={0.2}>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-salvia">
-            La evaluación con radiografía cuesta <strong className="text-pino">$25</strong>. Ese mismo día te decimos qué necesitas, cuánto cuesta cada paso y cuánto tarda, por escrito.
+            Primero te explicamos qué se hace y cuánto cuesta cada paso. La evaluación con radiografía son <strong className="text-pino">$25</strong> y el plan te lo damos por escrito el mismo día.
           </p>
         </BlurFade>
         <BlurFade delay={0.28}>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="boton boton--principal" href="#agendar">Pedir mi cita</a>
-            <a className="boton boton--borde" href={`https://wa.me/?text=${mensaje}`} target="_blank" rel="noopener">
-              Escribir por WhatsApp
-            </a>
+            <a className="boton boton--principal" href="#guia">Ver qué te trae por aquí</a>
+            <a className="boton boton--borde" href="#precios">Ver precios</a>
           </div>
         </BlurFade>
         <dl className="mt-10 grid max-w-xl grid-cols-1 gap-x-8 gap-y-3 border-t border-linea pt-6 text-[0.95rem] sm:grid-cols-3">
@@ -32,6 +28,9 @@ export function Portada() {
           <div><dt className="text-salvia">Si te duele</dt><dd className="font-semibold">Te vemos hoy o mañana</dd></div>
           <div><dt className="text-salvia">Pagos</dt><dd className="font-semibold">Pago móvil, Zelle, efectivo</dd></div>
         </dl>
+        <p className="mt-6 max-w-xl rounded-[var(--radius-campo)] bg-pino/5 px-4 py-3 text-[0.95rem] text-salvia">
+          <strong className="text-pino">¿Dolor fuerte o hinchazón?</strong> Baja hasta &ldquo;Pide tu cita&rdquo; o escríbenos por WhatsApp desde allí: te atendemos hoy o mañana.
+        </p>
       </div>
 
       <figure className="relative">
